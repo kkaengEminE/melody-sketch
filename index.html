@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>멜로디 스케치 검색</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; background: #fff; color: #111; }
+    .row { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button.on { background: #222; color: #fff; }
+    canvas { border: 1px solid #888; touch-action: none; display: block; max-width: 100%; }
+    #results li, #songList li { margin: 6px 0; }
+    .meta { color: #555; font-size: 0.9em; }
+    .err { color: #b00; }
+  </style>
+</head>
+<body>
+  <h1>멜로디 스케치 검색 (시험판)</h1>
+  <p class="meta">왼쪽에서 오른쪽으로 시간이 흐르고, 위로 갈수록 높은 음입니다. 선을 긋거나 점을 찍은 뒤 [검색]을 누르세요.</p>
+
+  <div class="row">
+    <button id="modeLine" class="on">선 그리기</button>
+    <button id="modeDot">점 찍기</button>
+    <button id="clear">지우기</button>
+    <button id="playMine">내 그림 듣기</button>
+    <button id="stop">소리 멈춤</button>
+    <label>장르 <select id="tag"><option value="">전체</option></select></label>
+    <button id="search"><b>검색</b></button>
+  </div>
+
+  <canvas id="pad" width="960" height="360"></canvas>
+  <div class="row meta" id="queryInfo">아직 그린 것이 없습니다.</div>
+
+  <h2>결과</h2>
+  <ol id="results"></ol>
+
+  <details>
+    <summary>곡 목록 (곡마다 듣기)</summary>
+    <ul id="songList"></ul>
+  </details>
+
+  <script src="songs.js"></script>
+  <script src="matcher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
